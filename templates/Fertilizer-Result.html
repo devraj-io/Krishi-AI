@@ -2,21 +2,54 @@
 
 {% block nav %}
 <li><a href="index.html">Home</a></li>
-<li><a href="CropRecommendation.html">Crop</a></li>
-<li><a href="FertilizerRecommendation.html" class="active">Fertilizer</a></li>
-<li><a href="PesticideRecommendation.html">Pesticide</a></li>
+<li><a href="CropRecommendation.html">Crop Rec</a></li>
+<li><a href="FertilizerRecommendation.html" class="active">Fertilizer Rec</a></li>
+<li><a href="PesticideRecommendation.html">Pesticide Rec</a></li>
 {% endblock %}
 
 {% block body %}
-<div style = "padding-top: 5%; padding-bottom: 5%; padding-left: 15%;padding-right: 15%;">
-              <p style="color: #c79c60; font-size: 20px; font-family: 'Recursive', sans-serif;">
-                  Difference between desired value of N and your farm's N value is {{ diff_n }}</p>
-              <p style="color: black; font-size: 20px; font-family: 'Recursive', sans-serif;">{{ recommendation1 }}</p>
-              <p style="color: #c79c60; font-size: 20px; font-family: 'Recursive', sans-serif;">
-                  Difference between desired value of P and your farm's P value is {{ diff_p }}</p>
-              <p style="color: black; font-size: 20px; font-family: 'Recursive', sans-serif;">{{ recommendation2 }}</p>
-              <p style="color: #c79c60; font-size: 20px; font-family: 'Recursive', sans-serif;">
-                  Difference between desired value of K and your farm's K value is {{ diff_k }}</p>
-              <p style="color: black; font-size: 20px; font-family: 'Recursive', sans-serif;">{{ recommendation3 }}</p>
+<div class="result-container">
+  <div class="result-card">
+    <div class="result-icon">🧪</div>
+    <h2 class="result-title">Fertilizer Recommendation</h2>
+    <p>We've analyzed your soil's nutrient levels for the target crop. Here is your tailored advice:</p>
+    
+    <div class="result-details" style="margin-top: 2rem;">
+      <!-- Nitrogen Info -->
+      <div class="result-detail-item">
+        <div class="result-detail-label">Nitrogen (N) Assessment</div>
+        <p class="result-detail-value">
+          <span style="font-weight: 700; color: #1a5c38;">Difference: {{ diff_n }}</span><br>
+          {{ recommendation1 }}
+        </p>
+      </div>
+      
+      <hr style="border:0; height:1px; background:#c8dfc8; margin: 1rem 0;">
+      
+      <!-- Phosphorous Info -->
+      <div class="result-detail-item">
+        <div class="result-detail-label">Phosphorous (P) Assessment</div>
+        <p class="result-detail-value">
+          <span style="font-weight: 700; color: #1a5c38;">Difference: {{ diff_p }}</span><br>
+          {{ recommendation2 }}
+        </p>
+      </div>
+
+      <hr style="border:0; height:1px; background:#c8dfc8; margin: 1rem 0;">
+
+      <!-- Potassium Info -->
+      <div class="result-detail-item">
+        <div class="result-detail-label">Potassium (K) Assessment</div>
+        <p class="result-detail-value">
+          <span style="font-weight: 700; color: #1a5c38;">Difference: {{ diff_k }}</span><br>
+          {{ recommendation3 }}
+        </p>
+      </div>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+      <a href="FertilizerRecommendation.html" class="btn-secondary">Check Another Field</a>
+    </div>
+  </div>
 </div>
 {% endblock %}

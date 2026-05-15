@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KrishiAI – Farming Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #1a4d2e; --green-mid: #2d7a4f; --green-light: #4caf6e;
+      --gold: #f0c040; --bg: #f4f7f2; --card: #fff;
+      --text: #1a2e1a; --muted: #6b7c6b; --user-bubble: #1a4d2e; --bot-bubble: #eaf6ed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; }
+
+    nav {
+      background: var(--green-dark); color: #fff;
+      padding: 0 1.5rem; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .nav-brand { font-size: 1.2rem; font-weight: 700; }
+    .nav-brand span { color: var(--gold); }
+    .nav-right { display: flex; align-items: center; gap: .8rem; }
+
+    /* Lang Toggle */
+    .lang-toggle {
+      display: flex; border: 1.5px solid rgba(255,255,255,.4); border-radius: 8px; overflow: hidden;
+    }
+    .lang-btn {
+      padding: .3rem .8rem; background: transparent; color: rgba(255,255,255,.7);
+      border: none; cursor: pointer; font-size: .8rem; font-weight: 600; transition: all .2s;
+    }
+    .lang-btn.active { background: var(--gold); color: var(--green-dark); }
+
+    .back-link { color: rgba(255,255,255,.75); text-decoration: none; font-size: .85rem; }
+
+    /* Chat area */
+    .chat-wrapper { flex: 1; display: flex; flex-direction: column; max-width: 820px; width: 100%; margin: 0 auto; padding: 1rem 1rem 0; overflow: hidden; }
+
+    .chat-messages { flex: 1; overflow-y: auto; padding-bottom: .5rem; display: flex; flex-direction: column; gap: .75rem; }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: #cde0d4; border-radius: 4px; }
+
+    .msg { display: flex; gap: .6rem; max-width: 80%; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg.bot { align-self: flex-start; }
+
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .user .avatar { background: var(--green-dark); color: #fff; }
+    .bot .avatar { background: var(--green-light); color: #fff; }
+
+    .bubble {
+      padding: .65rem 1rem; border-radius: 14px; font-size: .9rem; line-height: 1.55;
+    }
+    .user .bubble { background: var(--green-dark); color: #fff; border-bottom-right-radius: 4px; }
+    .bot .bubble { background: var(--bot-bubble); color: var(--text); border-bottom-left-radius: 4px; border: 1px solid #d2eada; }
+    .bot .bubble.hindi { font-family: 'Tiro Devanagari Hindi', serif; font-size: .95rem; }
+
+    .timestamp { font-size: .68rem; color: var(--muted); align-self: flex-end; padding-bottom: 2px; }
+
+    /* Typing indicator */
+    .typing { display: none; }
+    .typing.show { display: flex; }
+    .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-mid); animation: bounce .9s infinite; margin: 0 2px; }
+    .typing-dot:nth-child(2) { animation-delay: .15s; }
+    .typing-dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+    /* Input bar */
+    .input-bar {
+      background: var(--card);
+      border-top: 1px solid #d8eadc;
+      padding: .85rem 1rem;
+      display: flex; gap: .6rem; align-items: center;
+      max-width: 820px; width: 100%; margin: 0 auto;
+    }
+    #user-input {
+      flex: 1; border: 1.5px solid #c5ddc9; border-radius: 10px;
+      padding: .65rem .9rem; font-size: .92rem; outline: none;
+      font-family: inherit; resize: none; height: 44px; transition: border-color .2s;
+    }
+    #user-input:focus { border-color: var(--green-mid); }
+    .btn-send, .btn-voice, .btn-clear {
+      width: 42px; height: 42px; border-radius: 10px; border: none;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; transition: background .2s;
+    }
+    .btn-send { background: var(--green-dark); color: #fff; }
+    .btn-send:hover { background: var(--green-mid); }
+    .btn-voice { background: #e8f5ec; color: var(--green-dark); }
+    .btn-voice.listening { background: #ffe0e0; color: #c0392b; animation: pulse 1s infinite; }
+    .btn-clear { background: #f5f0e8; color: var(--earth, #8b5e3c); font-size: .8rem; }
+    .btn-clear:hover { background: #ffe8d6; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+    /* Suggestions */
+    .suggestions { display: flex; gap: .5rem; flex-wrap: wrap; padding: .5rem 0 .6rem; }
+    .sug-chip {
+      padding: .3rem .8rem; background: var(--card); border: 1.5px solid #c5ddc9;
+      border-radius: 20px; font-size: .78rem; cursor: pointer; color: var(--green-dark);
+      font-weight: 500; transition: all .18s;
+    }
+    .sug-chip:hover { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Krishi<span>AI</span> <span style="font-size:.8rem;opacity:.7;font-weight:400;">Assistant</span></div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिं</button>
+    </div>
+    <a class="back-link" href="/dashboard">← Dashboard</a>
+  </div>
+</nav>
+
+<div class="chat-wrapper">
+
+  <!-- Suggestions -->
+  <div class="suggestions" id="suggestions">
+    <span class="sug-chip" onclick="useSuggestion(this)">Best crop for sandy soil?</span>
+    <span class="sug-chip" onclick="useSuggestion(this)">How to treat leaf curl?</span>
+    <span class="sug-chip" onclick="useSuggestion(this)">गेहूं की खेती कैसे करें?</span>
+    <span class="sug-chip" onclick="useSuggestion(this)">Fertilizer for rice?</span>
+    <span class="sug-chip" onclick="useSuggestion(this)">Monsoon sowing tips</span>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chat-box">
+    <!-- Preload history from session -->
+    {% for msg in chat_history %}
+    <div class="msg user">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="bubble">{{ msg.user }}</div>
+        <div class="timestamp">{{ msg.time }}</div>
+      </div>
+    </div>
+    <div class="msg bot">
+      <div class="avatar">🌾</div>
+      <div>
+        <div class="bubble {{ 'hindi' if msg.lang == 'hi' else '' }}">{{ msg.bot }}</div>
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if not chat_history %}
+    <div class="msg bot">
+      <div class="avatar">🌾</div>
+      <div>
+        <div class="bubble">👋 Hello! I'm KrishiAI, your smart farming assistant. Ask me anything about crops, soil, fertilizers, pests, or farming practices — in English or Hindi!</div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Typing indicator -->
+    <div class="msg bot typing" id="typing">
+      <div class="avatar">🌾</div>
+      <div class="bubble" style="padding: .6rem .9rem;">
+        <div style="display:flex;align-items:center;gap:2px;">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-bar">
+    <textarea id="user-input" placeholder="Ask about crops, soil, pests… | फसल, मिट्टी, कीट…" rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+    <button class="btn-voice" id="voice-btn" onclick="toggleVoice()" title="Voice input">🎤</button>
+    <button class="btn-send" onclick="sendMessage()" title="Send">➤</button>
+    <button class="btn-clear" onclick="clearHistory()" title="Clear chat">🗑</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'en';
+  let recognition = null;
+  let isListening = false;
+
+  function setLang(lang, btn) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('user-input').placeholder =
+      lang === 'hi' ? 'अपना सवाल यहाँ लिखें…' : 'Ask about crops, soil, pests…';
+  }
+
+  function useSuggestion(el) {
+    document.getElementById('user-input').value = el.textContent;
+    sendMessage();
+  }
+
+  function appendMsg(role, text, lang='en') {
+    const box = document.getElementById('chat-box');
+    const typing = document.getElementById('typing');
+
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+
+    const now = new Date().toLocaleString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+    div.innerHTML = `
+      <div class="avatar">${role === 'user' ? '👤' : '🌾'}</div>
+      <div>
+        <div class="bubble ${role === 'bot' && lang === 'hi' ? 'hindi' : ''}">${text}</div>
+        ${role === 'user' ? `<div class="timestamp">${now}</div>` : ''}
+      </div>`;
+
+    box.insertBefore(div, typing);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('user-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    appendMsg('user', msg);
+    input.value = '';
+
+    // Hide suggestions after first message
+    document.getElementById('suggestions').style.display = 'none';
+
+    // Show typing
+    const typing = document.getElementById('typing');
+    typing.classList.add('show');
+    document.getElementById('chat-box').scrollTop = 999999;
+
+    try {
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, lang: currentLang })
+      });
+      const data = await res.json();
+      typing.classList.remove('show');
+      appendMsg('bot', data.reply, currentLang);
+    } catch (e) {
+      typing.classList.remove('show');
+      appendMsg('bot', 'Connection error. Please try again.', 'en');
+    }
+  }
+
+  function toggleVoice() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert('Voice input is not supported in your browser. Please use Chrome.');
+      return;
+    }
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById('voice-btn');
+
+    if (isListening) {
+      recognition.stop();
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.interimResults = false;
+
+    recognition.onstart = () => { isListening = true; btn.classList.add('listening'); btn.textContent = '🔴'; };
+    recognition.onend   = () => { isListening = false; btn.classList.remove('listening'); btn.textContent = '🎤'; };
+    recognition.onresult = e => {
+      document.getElementById('user-input').value = e.results[0][0].transcript;
+      sendMessage();
+    };
+    recognition.onerror = () => { isListening = false; btn.classList.remove('listening'); btn.textContent = '🎤'; };
+    recognition.start();
+  }
+
+  async function clearHistory() {
+    if (!confirm('Clear all chat history?')) return;
+    await fetch('/clear-history', { method: 'POST' });
+    const box = document.getElementById('chat-box');
+    // Remove all msgs except typing indicator
+    [...box.querySelectorAll('.msg:not(#typing)')].forEach(el => el.remove());
+    document.getElementById('suggestions').style.display = 'flex';
+    appendMsg('bot', '🌾 Chat cleared! How can I help you today?');
+  }
+
+  // Scroll to bottom on load
+  window.onload = () => {
+    const box = document.getElementById('chat-box');
+    box.scrollTop = box.scrollHeight;
+  };
+</script>
+</body>
+</html>

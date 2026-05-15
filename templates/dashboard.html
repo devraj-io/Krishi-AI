@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KrishiAI – Smart Farming Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #1a4d2e;
+      --green-mid:  #2d7a4f;
+      --green-light:#4caf6e;
+      --earth:      #8b5e3c;
+      --gold:       #f0c040;
+      --bg:         #f4f7f2;
+      --card:       #ffffff;
+      --text:       #1a2e1a;
+      --muted:      #6b7c6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    .nav-brand { font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; }
+    .nav-brand span { color: var(--gold); }
+    .nav-links a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #3a9e5f 100%);
+      color: #fff;
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🌾';
+      font-size: 12rem;
+      position: absolute;
+      right: -1rem;
+      top: -1rem;
+      opacity: .07;
+    }
+    .hero h1 { font-size: 2.4rem; font-weight: 700; line-height: 1.2; }
+    .hero h1 .hindi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.1rem; display: block; opacity: .8; margin-top: .4rem; }
+    .hero p { margin-top: .8rem; opacity: .85; font-size: 1rem; }
+
+    /* ── GRID ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .section-title { font-size: 1.2rem; font-weight: 700; color: var(--green-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.6rem 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      border: 2px solid transparent;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      transition: all .22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .6rem;
+    }
+    .feature-card:hover {
+      border-color: var(--green-light);
+      box-shadow: 0 6px 24px rgba(44,122,79,.18);
+      transform: translateY(-3px);
+    }
+    .feature-card .icon {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; }
+    .feature-card p { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+    .feature-card .tag {
+      font-size: .72rem;
+      background: #e8f5ec;
+      color: var(--green-mid);
+      padding: .2rem .6rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ── RECENT CHATS ── */
+    .chat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      margin-bottom: .85rem;
+    }
+    .chat-card .meta { font-size: .75rem; color: var(--muted); margin-bottom: .4rem; }
+    .chat-card .q { font-size: .9rem; font-weight: 600; color: var(--green-dark); }
+    .chat-card .a { font-size: .85rem; color: #444; margin-top: .3rem; }
+    .empty-state { text-align: center; padding: 2rem; color: var(--muted); font-size: .9rem; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .stat-box {
+      flex: 1; min-width: 140px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      border-left: 4px solid var(--green-light);
+    }
+    .stat-box .num { font-size: 1.8rem; font-weight: 700; color: var(--green-dark); }
+    .stat-box .lbl { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .82rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Krishi<span>AI</span></div>
+  <div class="nav-links">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/CropRecommendation.html">Crops</a>
+    <a href="/FertilizerRecommendation.html">Fertilizer</a>
+    <a href="/chatbot">Chatbot</a>
+    <a href="/disease-detect">Disease</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>
+    Smart Farming, Smarter Decisions
+    <span class="hindi">स्मार्ट खेती, बेहतर फसल</span>
+  </h1>
+  <p>AI-powered crop prediction, disease detection & farming guidance — all in one place.</p>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="num">7</div>
+      <div class="lbl">Soil Parameters Analyzed</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">22+</div>
+      <div class="lbl">Crops Supported</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">10</div>
+      <div class="lbl">Pest/Disease Types</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">2</div>
+      <div class="lbl">Languages (EN / हिं)</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section-title">🌱 Features</div>
+  <div class="card-grid" style="margin-bottom: 2.5rem;">
+
+    <a class="feature-card" href="/CropRecommendation.html">
+      <div class="icon">🌾</div>
+      <h3>Crop Recommendation</h3>
+      <p>Enter N, P, K, temperature, humidity, pH & rainfall to get the best crop for your soil.</p>
+      <span class="tag">ML Model</span>
+    </a>
+
+    <a class="feature-card" href="/FertilizerRecommendation.html">
+      <div class="icon">🧪</div>
+      <h3>Fertilizer Advisor</h3>
+      <p>Find the right fertilizer based on your crop type and current soil nutrient levels.</p>
+      <span class="tag">Smart Analysis</span>
+    </a>
+
+    <a class="feature-card" href="/disease-detect">
+      <div class="icon">🔍</div>
+      <h3>Disease Detection</h3>
+      <p>Upload a photo of your crop or leaf — get instant pest/disease identification & treatment.</p>
+      <span class="tag">CNN Vision AI</span>
+    </a>
+
+    <a class="feature-card" href="/chatbot">
+      <div class="icon">💬</div>
+      <h3>AI Farming Assistant</h3>
+      <p>Ask any farming question in English or Hindi. Voice input supported. Chat history saved.</p>
+      <span class="tag">Gemini AI · हिंदी</span>
+    </a>
+
+    <a class="feature-card" href="/PesticideRecommendation.html">
+      <div class="icon">🛡️</div>
+      <h3>Pesticide Guide</h3>
+      <p>Get pesticide recommendations for common pest problems by crop type and region.</p>
+      <span class="tag">Crop Safety</span>
+    </a>
+
+  </div>
+
+  <!-- Recent Chat History -->
+  <div class="section-title">💬 Recent Conversations</div>
+  {% if chat_history %}
+    {% for msg in chat_history | reverse %}
+    <div class="chat-card">
+      <div class="meta">{{ msg.time }} · {{ 'Hindi' if msg.lang == 'hi' else 'English' }}</div>
+      <div class="q">You: {{ msg.user }}</div>
+      <div class="a">KrishiAI: {{ msg.bot[:180] }}{% if msg.bot|length > 180 %}…{% endif %}</div>
+    </div>
+    {% endfor %}
+    <div style="text-align:right; margin-bottom: 2rem;">
+      <a href="/chatbot" style="color: var(--green-mid); font-size: .85rem; font-weight: 600;">View full chat →</a>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      No conversations yet. <a href="/chatbot" style="color: var(--green-mid);">Start chatting with KrishiAI →</a>
+    </div>
+  {% endif %}
+
+</div>
+
+<footer>© 2024 KrishiAI — AI-Powered Smart Farming Assistant &nbsp;|&nbsp; Built with ❤️ for Indian farmers</footer>
+
+</body>
+</html>

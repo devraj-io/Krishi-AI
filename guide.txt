@@ -1,0 +1,6 @@
+open conda prompt
+cd directory where app.py is present
+conda activate crop-env
+python app.py
+
+

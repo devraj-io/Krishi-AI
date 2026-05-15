@@ -2,126 +2,91 @@
 
 {% block nav %}
 <li><a href="index.html">Home</a></li>
-<li><a href="CropRecommendation.html">Crop</a></li>
-<li><a href="FertilizerRecommendation.html" class="active">Fertilizer</a></li>
-<li><a href="PesticideRecommendation.html">Pesticide</a></li>
+<li><a href="CropRecommendation.html">Crop Rec</a></li>
+<li><a href="FertilizerRecommendation.html" class="active">Fertilizer Rec</a></li>
+<li><a href="PesticideRecommendation.html">Pesticide Rec</a></li>
 {% endblock %}
 
 {% block body %}
-<br /><br />
-<h2 style="text-align: center; margin: 0px; color: black">
-  <b>Get informed advice on fertilizer based on soil</b>
-</h2>
-<br />
-
-<div
-  style="
-    width: 350px;
-    height: 40rem;
-    margin: 0px auto;
-    color: black;
-    border-radius: 25px;
-    padding: 10px 10px;
-  "
->
+<div class="card">
+  <h2 class="form-title">🧪 Fertilizer Advice</h2>
+  <p class="form-subtitle">Enter your soil nutrients and the crop you plan to grow to receive expert fertilizer recommendations.</p>
+  
   <form method="POST" action="{{url_for('fertilizer_recommend')}}">
-    <div class="form-group">
-      <label for="Nitrogen" style="font-size: 17px"><b>Nitrogen</b></label>
-      <input
-        type="number"
-        class="form-control"
-        id="Nitrogen"
-        name="nitrogen"        
-        min="0"
-        placeholder="Enter the value (example:50)"
-        style="font-weight: bold"
-        required
-      />
-    </div>
-    <div class="form-group">
-      <label for="Phosphorous" style="font-size: 17px"
-        ><b>Phosphorous</b></label
-      >
-      <input
-        type="number"
-        class="form-control"
-        id="Phosphorous"
-        name="phosphorous"        
-        min="0"
-        placeholder="Enter the value (example:50)"
-        style="font-weight: bold"
-        required
-      />
-    </div>
+    <div class="form-grid">
+      <!-- Nitrogen -->
+      <div class="form-group">
+        <label for="Nitrogen">Nitrogen (N)</label>
+        <div class="input-wrapper">
+          <span class="input-icon">⚗️</span>
+          <input type="number" class="form-control" id="Nitrogen" name="nitrogen" min="0" placeholder="e.g. 50" required />
+        </div>
+        <div class="helper-text">Current Nitrogen ratio</div>
+      </div>
+      
+      <!-- Phosphorous -->
+      <div class="form-group">
+        <label for="Phosphorous">Phosphorous (P)</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔬</span>
+          <input type="number" class="form-control" id="Phosphorous" name="phosphorous" min="0" placeholder="e.g. 50" required />
+        </div>
+        <div class="helper-text">Current Phosphorous ratio</div>
+      </div>
 
-    <div class="form-group">
-      <label for="Potassium" style="font-size: 17px"><b>Potassium</b></label>
-      <input
-        type="number"
-        class="form-control"
-        id="Potassium"
-        name="potassium"        
-        min="0"
-        placeholder="Enter the value (example:50)"
-        style="font-weight: bold"
-        required
-      />
-    </div>
+      <!-- Potassium -->
+      <div class="form-group">
+        <label for="Potassium">Potassium (K)</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🧪</span>
+          <input type="number" class="form-control" id="Potassium" name="potassium" min="0" placeholder="e.g. 50" required />
+        </div>
+        <div class="helper-text">Current Potassium ratio</div>
+      </div>
 
-    <div class="form-group">
-      <label for="crop" style="font-size: 17px"
-        ><b>Crop you want to grow</b></label>
-      <select
-        name="cropname"
-        class="form-control"
-        id="crop"
-        placeholder="Select a crop"
-        style="font-weight: bold"
-        required
-      >
-        <option selected>apple</option>
-        <option>banana</option>
-        <option>blackgram</option>
-        <option>chickpea</option>
-        <option>coconut</option>
-        <option>coffee</option>
-        <option>cotton</option>
-        <option>grapes</option>
-        <option>groundnut</option>
-        <option>jute</option>
-        <option>kidneybeans</option>
-        <option>lentil</option>
-        <option>maize</option>
-        <option>mango</option>
-        <option>mothbeans</option>
-        <option>mungbean</option>
-        <option>muskmelon</option>
-        <option>mustard</option>
-        <option>orange</option>
-        <option>paddy</option>
-        <option>papaya</option>
-        <option>pearlmillet</option>
-        <option>pigeonpea</option>
-        <option>pomegranate</option>
-        <option>rapeseed</option>
-        <option>rice</option>
-        <option>sorghum</option>
-        <option>sugarcane</option>
-        <option>watermelon</option>
-        <option>wheat</option>
-      </select>
+      <!-- Crop Type -->
+      <div class="form-group">
+        <label for="crop">Target Crop</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🌾</span>
+          <select name="cropname" class="form-control" id="crop" required>
+            <option selected>apple</option>
+            <option>banana</option>
+            <option>blackgram</option>
+            <option>chickpea</option>
+            <option>coconut</option>
+            <option>coffee</option>
+            <option>cotton</option>
+            <option>grapes</option>
+            <option>groundnut</option>
+            <option>jute</option>
+            <option>kidneybeans</option>
+            <option>lentil</option>
+            <option>maize</option>
+            <option>mango</option>
+            <option>mothbeans</option>
+            <option>mungbean</option>
+            <option>muskmelon</option>
+            <option>mustard</option>
+            <option>orange</option>
+            <option>paddy</option>
+            <option>papaya</option>
+            <option>pearlmillet</option>
+            <option>pigeonpea</option>
+            <option>pomegranate</option>
+            <option>rapeseed</option>
+            <option>rice</option>
+            <option>sorghum</option>
+            <option>sugarcane</option>
+            <option>watermelon</option>
+            <option>wheat</option>
+          </select>
+        </div>
+        <div class="helper-text">Crop you intend to grow</div>
+      </div>
     </div>
-
-
-    <div class="d-flex justify-content-center">
-      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
-      <button type="submit"
-        style="color: #c79c60; font-weight: bold;
-         background-color: black;
-         width: 130px; height:50px; border-radius:12px; font-size: 21px;">
-        Predict
-      </button>
-    </div>
+    
+    <button type="submit" class="btn-primary">Get Fertilizer Advice</button>
   </form>
 </div>
 {% endblock %}

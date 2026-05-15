@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KrishiAI – Detection Result</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --green-dark:#1a4d2e; --green-mid:#2d7a4f; --green-light:#4caf6e; --gold:#f0c040; --bg:#f4f7f2; --card:#fff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); min-height:100vh; }
+    nav { background:var(--green-dark); color:#fff; padding:0 1.5rem; height:56px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-brand { font-size:1.2rem; font-weight:700; } .nav-brand span { color:var(--gold); }
+    .back-link { color:rgba(255,255,255,.75); text-decoration:none; font-size:.85rem; }
+
+    .page { max-width:680px; margin:2.5rem auto; padding:0 1.2rem; }
+
+    .result-card {
+      background: var(--card); border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.1); overflow: hidden; margin-bottom: 1.5rem;
+    }
+    .result-header {
+      background: linear-gradient(135deg, var(--green-dark), #2d7a4f);
+      color: #fff; padding: 1.6rem 1.8rem;
+    }
+    .result-header .label { font-size: .8rem; opacity: .75; text-transform: uppercase; letter-spacing: 1px; }
+    .result-header h2 { font-size: 1.8rem; font-weight: 700; text-transform: capitalize; margin-top: .3rem; }
+    .result-header .hindi-name { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.1rem; opacity: .85; margin-top: .2rem; }
+
+    .result-body { padding: 1.6rem 1.8rem; }
+    .info-row { display: flex; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .info-box {
+      flex: 1; min-width: 200px; background: #f4f7f2; border-radius: 10px;
+      padding: 1rem 1.1rem; border-left: 4px solid var(--green-light);
+    }
+    .info-box h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; color: #6b7c6b; margin-bottom: .4rem; }
+    .info-box p { font-size: .9rem; color: #222; line-height: 1.5; }
+
+    .treatment-box {
+      background: #fffbea; border: 1.5px solid #f0c040;
+      border-radius: 12px; padding: 1.2rem 1.3rem; margin-top: .4rem;
+    }
+    .treatment-box h4 { font-size: .85rem; font-weight: 700; color: #7a5c00; margin-bottom: .5rem; }
+    .treatment-box p { font-size: .9rem; color: #444; line-height: 1.6; }
+
+    .uploaded-img { width: 100%; max-height: 280px; object-fit: cover; }
+
+    .action-btns { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn { padding: .75rem 1.4rem; border-radius: 10px; font-size: .9rem; font-weight: 600; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+    .btn-primary { background: var(--green-dark); color: #fff; }
+    .btn-primary:hover { background: var(--green-mid); }
+    .btn-secondary { background: #e8f5ec; color: var(--green-dark); border: 1.5px solid #a8d5b5; }
+    .btn-secondary:hover { background: #d0ecda; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">Krishi<span>AI</span></div>
+  <a class="back-link" href="/dashboard">← Dashboard</a>
+</nav>
+
+<div class="page">
+
+  {% if image_path %}
+  <div class="result-card" style="margin-bottom:1.5rem;">
+    <img class="uploaded-img" src="/{{ image_path }}" alt="Uploaded image"/>
+  </div>
+  {% endif %}
+
+  <div class="result-card">
+    <div class="result-header">
+      <div class="label">Detection Result</div>
+      <h2>{{ pest }}</h2>
+      {% if info.hi %}
+      <div class="hindi-name">{{ info.hi }}</div>
+      {% endif %}
+    </div>
+
+    <div class="result-body">
+      <div class="info-row">
+        <div class="info-box">
+          <h4>🔬 Cause / Description</h4>
+          <p>{{ info.cause if info.cause else 'Pest identified by AI model.' }}</p>
+        </div>
+      </div>
+
+      <div class="treatment-box">
+        <h4>💊 Recommended Treatment</h4>
+        <p>{{ info.treatment if info.treatment else 'Consult a local agricultural expert for specific treatment advice.' }}</p>
+      </div>
+
+      <div class="action-btns">
+        <a href="/disease-detect" class="btn btn-primary">🔄 Detect Another</a>
+        <a href="/chatbot" class="btn btn-secondary">💬 Ask KrishiAI More</a>
+        <a href="/dashboard" class="btn btn-secondary">🏠 Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

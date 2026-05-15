@@ -2,151 +2,84 @@
 
 {% block nav %}
 <li><a href="index.html" class="active">Home</a></li>
-<li><a href="CropRecommendation.html">Crop</a></li>
-<li><a href="FertilizerRecommendation.html">Fertilizer</a></li>
-<li><a href="PesticideRecommendation.html">Pesticide</a></li>
+<li><a href="/dashboard">Dashboard</a></li>          <!-- ← ADD -->
+<li><a href="CropRecommendation.html">Crop Rec</a></li>
+<li><a href="FertilizerRecommendation.html">Fertilizer Rec</a></li>
+<li><a href="PesticideRecommendation.html">Pesticide Rec</a></li>
+<li><a href="/chatbot">AI Assistant</a></li>          <!-- ← ADD -->
+<li><a href="/disease-detect">Disease Detect</a></li> <!-- ← ADD -->
 {% endblock %}
 
 {% block body %}
-<section class="tm-welcome-section">
-    <div class="container tm-position-relative">
-      <div class="tm-lights-container">
-        <img src="{{ url_for('static', filename='img/light.png') }}" alt="Light" class="light light-1" height="188px" width="200px">
-        <img src="{{ url_for('static', filename='img/light.png') }}" alt="Light" class="light light-2" height="188px" width="200px">
-        <img src="{{ url_for('static', filename='img/light.png') }}" alt="Light" class="light light-3" height="188px" width="200px">
-        <br>
-      </div>
-      <div class="row tm-welcome-content">
-        <br><br>
-        <h2 class="white-text tm-handwriting-font tm-welcome-header">
-          <img src="{{ url_for('static', filename='img/header-line.png') }}" alt="Line"
-            class="tm-header-line">&nbsp;Welcome To&nbsp;&nbsp;<img src="{{ url_for('static', filename='img/header-line.png') }}" alt="Line"
-            class="tm-header-line"></h2>
-        <h2 class="gold-text tm-welcome-header-2">AgriCare</h2>
-        <p class="gray-text tm-welcome-description"><span
-            class="gold-text">Farm = AI + Crop + Fertilizer + Pesticide.</span> We take of your soil's health. We at <span class="gold-text">
-          AgriCare</span>, honor <span
-                class="gold-text">the Indian Farmer's love, hard work and character.</span>
-          They help to feed a nation whose population is nearly 1.4 billion.
-          However their productivity is threatened by some natural factors that can ruin their crops and their livelihoods.
-          AgriCare is a small initiative enhancing agriculture, make smart decisions to consider
-        the demographics of your field, the factors affecting your crop, as well as how to
-        keep them healthy for a super awesome yield.</p>
-        <br><br><br>
-      </div>
-      <img src="{{ url_for('static', filename='img/table-set.jpeg') }}" alt="Table Set" class="tm-table-set img-responsive" width="100%">
-    </div>
-  </section>
-  <div class="tm-main-section light-gray-bg">
-    <div class="container" id="main">
-      <section class="tm-section tm-section-margin-bottom-0 row">
-        <div class="col-lg-12 tm-section-header-container">
-          <h2 class="tm-section-header gold-text tm-handwriting-font">Our Services</h2>
-          <div class="tm-hr-container">
-            <hr class="tm-hr">
-          </div>
-        </div>
-        <div class="col-lg-12 tm-popular-items-container">
-          <div class="tm-popular-item">
-            <img src="{{ url_for('static', filename='img/popular-2.jpg') }}" alt="Popular" class="tm-popular-item-img" width="286px" height="166px">
-            <div class="tm-popular-item-description">
-              <h3 class="tm-handwriting-font tm-popular-item-title"><span
-                  class="tm-handwriting-font bigger-first-letter">C</span>rop Recommendation</h3>
-              <hr class="tm-popular-item-hr">
-              <p>Which crop to grow, that is ideally suited to conditions?
-                Make an informed decision before starting the cultivation of crops.</p>
-              <div class="order-now-container">
-                <a href="CropRecommendation.html" class="order-now-link tm-handwriting-font">Proceed Now</a>
-              </div>
-            </div>
-          </div>
-          <div class="tm-popular-item">
-            <img src="{{ url_for('static', filename='img/popular-3.jpg') }}" alt="Popular" class="tm-popular-item-img" width="286px" height="166px">
-            <div class="tm-popular-item-description">
-              <h3 class="tm-handwriting-font tm-popular-item-title"><span
-                  class="tm-handwriting-font bigger-first-letter">F</span>ertilizer Recommendation</h3>
-              <hr class="tm-popular-item-hr">
-              <p>Which fertilizer to choose for the cultivated soil and prescribed crop for optimum production?
-              Provide your crops, the essential nutrients.</p>
-              <div class="order-now-container">
-                <a href="FertilizerRecommendation.html" class="order-now-link tm-handwriting-font">Proceed Now</a>
-              </div>
-            </div>
-          </div>
-          <div class="tm-popular-item">
-            <img src="{{ url_for('static', filename='img/popular-1.jpg') }}" alt="Popular" class="tm-popular-item-img" width="286px" height="166px">
-            <div class="tm-popular-item-description">
-              <h3 class="tm-handwriting-font tm-popular-item-title"><span
-                  class="tm-handwriting-font bigger-first-letter">P</span>esticide Recommendation</h3>
-              <hr class="tm-popular-item-hr">
-              <p>Pests are a big threat.
-                Use AgriCare to know which pesticide to use to control pests before they cause potential damage to your
-                crop?</p>
-              <div class="order-now-container">
-                <a href="" class="order-now-link tm-handwriting-font">Proceed Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>AI-Powered Crop Intelligence for Smarter Farming</h1>
+    <p>Leverage cutting-edge machine learning to make data-driven decisions. Get tailored recommendations for crops, fertilizers, and pesticides based on your specific soil and environmental conditions.</p>
+    <div class="hero-buttons">
+      <a href="CropRecommendation.html" class="btn-primary">Start Crop Analysis</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
     </div>
   </div>
+  <div class="hero-image">
+    <!-- Inline SVG Illustration -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+      <rect x="0" y="0" width="500" height="400" fill="none"/>
+      <!-- Background Hills -->
+      <path d="M0,350 Q100,280 250,300 T500,250 L500,400 L0,400 Z" fill="#e8f4eb"/>
+      <path d="M-50,380 Q150,250 300,320 T550,280 L550,400 L-50,400 Z" fill="#d0e9d6"/>
+      <!-- Data Visualization / Tech Elements -->
+      <circle cx="250" cy="180" r="120" fill="none" stroke="#2d8653" stroke-width="2" stroke-dasharray="10,10"/>
+      <circle cx="250" cy="180" r="80" fill="rgba(45,134,83,0.1)"/>
+      <path d="M180,220 L220,150 L260,180 L320,120" fill="none" stroke="#f0a500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="180" cy="220" r="8" fill="#1a5c38"/>
+      <circle cx="220" cy="150" r="8" fill="#1a5c38"/>
+      <circle cx="260" cy="180" r="8" fill="#1a5c38"/>
+      <circle cx="320" cy="120" r="8" fill="#1a5c38"/>
+      <!-- Floating Leaves -->
+      <path d="M120,100 C120,70 150,70 150,100 C150,130 120,130 120,100 Z" fill="#2d8653" transform="rotate(-30 135 100)"/>
+      <path d="M380,220 C380,200 400,200 400,220 C400,240 380,240 380,220 Z" fill="#f0a500" transform="rotate(45 390 220)"/>
+    </svg>
+  </div>
+</section>
 
-<footer>
-    <div class="tm-black-bg">
-      <div class="container">
-        <div class="row margin-bottom-60">
-          <nav class="col-lg-3 col-md-3 tm-footer-nav tm-footer-div">
-            <h3 class="tm-footer-div-title">Our Team</h3>
-            <ul>
-              <li>Aman Attar</li>
-              <li>Omkar Bujare</li>
-              <li>Akil Bandgar</li>
-              <li>Shridhar Banne</li>
-            </ul>
-          </nav>
-          <div class="col-lg-5 col-md-5 tm-footer-div">
-            <h3 class="tm-footer-div-title">Few words for our Indian Farmers</h3>
-            <p class="margin-top-15" align="justify">For this one farmer the worries are over, lie down and rest your head,
-              Your time has been and struggles enough, put the tractor in the shed.</p>
+<!-- Stats Strip -->
+<div class="stats-strip">
+  22 Crops Supported &nbsp;|&nbsp; ML Accuracy: 98%+ &nbsp;|&nbsp; Trusted by Farmers Nationwide
+</div>
 
-             <p class="margin-top-15" align="justify"> Years were not easy, many downright hard, but your faith in God transcended,
-               Put away your tools and sleep in peace. The fences have all been mended.</p>
-
-              <p class="margin-top-15" align="justify">You raised a fine family, worked the land well and always followed the Son,
-                Hang up your shovel inside of the barn; your work here on earth is done.</p>
-
-              <p class="margin-top-15" align="justify">A faith few possess led your journey through life, often a jagged and stony way,
-                The sun is setting, the cattle are all bedded, and here now is the end of your day.</p>
-
-              <p class="margin-top-15" align="justify">Your love of God’s soil has passed on to your kin; the stories flow like fine wine,
-                Wash off your work boots in the puddle left by blessed rain one final time.</p>
-
-              <p class="margin-top-15" align="justify">You always believed that the good Lord would provide and He always had somehow,
-                Take off your gloves and put them down, no more sweat and worry for you now.</p>
-
-              <p class="margin-top-15" align="justify">Your labor is done, your home now is heaven; no more must you wait,
-              Your legacy lives on, your love of the land, and we will close the gate.</p>
-          </div>
-          <div class="col-lg-4 col-md-4 tm-footer-div">
-            <h3 class="tm-footer-div-title">Connect With Us</h3>
-            <!-- Aman -->
-              Aman &nbsp;
-              <a href="https://www.linkedin.com/in/amanattar/" class="tm-social-icon"><i class="fa fa-linkedin"></i></a>
-              <a href="https://amanattar.medium.com/" class="tm-social-icon"><i class="fa fa-medium"></i></a>
-              <a href="https://github.com/amanattar" class="tm-social-icon"><i class="fa fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- Features Section -->
+<section id="services" class="features">
+  <div class="features-header">
+    <h2>Our Intelligence Engine</h2>
+    <p>Comprehensive agricultural insights driven by machine learning to maximize your yield and protect your harvest.</p>
+  </div>
+  
+  <div class="features-grid">
+    <!-- Crop Recommendation -->
+    <div class="feature-card">
+      <div class="feature-icon">🌱</div>
+      <h3>Crop Recommendation</h3>
+      <p>Discover the ideal crop for your land. By analyzing soil nutrients and climate data, our AI suggests the most profitable and sustainable crop.</p>
+      <a href="CropRecommendation.html" class="feature-link">Get Started <span>&rarr;</span></a>
     </div>
-    <div>
-      <div class="container">
-        <div class="row tm-copyright">
-          <p class="col-lg-12 small copyright-text text-center">Copyright &copy; 2022 Aman</p>
-        </div>
-      </div>
+    
+    <!-- Fertilizer Recommendation -->
+    <div class="feature-card">
+      <div class="feature-icon">🧪</div>
+      <h3>Fertilizer Advice</h3>
+      <p>Optimize your nutrient management. Get tailored fertilizer recommendations to correct soil imbalances and boost crop growth.</p>
+      <a href="FertilizerRecommendation.html" class="feature-link">Get Started <span>&rarr;</span></a>
     </div>
-  </footer>
-
+    
+    <!-- Pesticide Recommendation -->
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Pesticide Guidance</h3>
+      <p>Protect your harvest from pests. Identify potential threats and receive actionable guidance on the safest, most effective pesticide solutions.</p>
+      <a href="PesticideRecommendation.html" class="feature-link">Get Started <span>&rarr;</span></a>
+    </div>
+  </div>
+</section>
 {% endblock %}

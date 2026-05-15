@@ -2,16 +2,31 @@
 
 {% block nav %}
 <li><a href="index.html">Home</a></li>
-<li><a href="CropRecommendation.html" class="active">Crop</a></li>
-<li><a href="FertilizerRecommendation.html">Fertilizer</a></li>
-<li><a href="PesticideRecommendation.html">Pesticide</a></li>
+<li><a href="CropRecommendation.html" class="active">Crop Rec</a></li>
+<li><a href="FertilizerRecommendation.html">Fertilizer Rec</a></li>
+<li><a href="PesticideRecommendation.html">Pesticide Rec</a></li>
 {% endblock %}
 
-
 {% block body %}
-<h1 class="text-center" style="margin-top:5%;">
-    <b>You should grow <span class="gold-text"><i> {{ prediction }} </i></span>in your farm</b>
-    <br><br>
-    <img src="{{url_for('static',filename=pred)}}" width="780px" height="450px" alt={{prediction}}>
-</h1>
+<div class="result-container">
+  <div class="result-card">
+    <div class="result-icon">✨</div>
+    <h2 class="result-title">Analysis Complete</h2>
+    <p>Based on the soil and environmental data provided, our AI recommends growing:</p>
+    
+    <div class="result-badge">
+      {{ prediction }}
+    </div>
+    
+    <p>This crop is highly suitable for your specific conditions, maximizing yield potential and sustainability.</p>
+    
+    {% if pred %}
+    <img src="{{url_for('static',filename=pred)}}" alt="{{prediction}}" class="result-image">
+    {% endif %}
+    
+    <div style="margin-top: 2rem;">
+      <a href="CropRecommendation.html" class="btn-secondary">Try Another Prediction</a>
+    </div>
+  </div>
+</div>
 {% endblock %}
